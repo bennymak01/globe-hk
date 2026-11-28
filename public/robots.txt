@@ -4,11 +4,11 @@
 User-agent: *
 Allow: /
 
-# AI crawlers: allow reputable ones that drive discovery, block training scrapers
+# AI crawlers: allow discovery and training crawlers
 User-agent: GPTBot
-Disallow: /
+Allow: /
 User-agent: CCBot
-Disallow: /
+Allow: /
 User-agent: ClaudeBot
 Allow: /
 User-agent: PerplexityBot
