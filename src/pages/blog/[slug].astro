@@ -13,8 +13,29 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const all = await getCollection('blog');
 const others = all.filter((p) => p.id !== post.id).slice(0, 3);
+
+const slug = post.id.replace(/\.md$/, '');
+const authorLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.excerpt,
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  inLanguage: 'zh-HK',
+  mainEntityOfPage: `${SITE.url}/blog/${slug}/`,
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+    jobTitle: SITE.authorRole,
+    image: `${SITE.url}/images/authors/jack-mak.jpg`,
+    url: `${SITE.url}/about/`,
+    worksFor: { '@type': 'Organization', name: SITE.nameZh, url: SITE.url },
+  },
+  publisher: { '@type': 'Organization', name: SITE.nameZh, url: SITE.url },
+};
 ---
 <Base title={`${post.data.title} | ${SITE.nameZh}`} description={post.data.excerpt}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(authorLd)}></script>
   <div class="container" style="padding-top:7rem">
     <div class="crumbs">
       <a href="/">首頁</a><span>›</span>
@@ -32,6 +53,15 @@ const others = all.filter((p) => p.id !== post.id).slice(0, 3);
 
       <Content />
     </article>
+
+    <!-- Author bio (E-E-A-T) -->
+    <div style="max-width:720px;margin:2.5rem auto 0;background:#fff;border:1px solid #f0ebdf;border-radius:16px;padding:1.4rem 1.6rem;box-shadow:0 6px 22px rgba(20,32,43,.07);display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap">
+      <img src="/images/authors/jack-mak.jpg" alt="Jack Mak 地球儀店主理人" width="96" height="96" loading="lazy" style="width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #f0ebdf"/>
+      <div style="flex:1;min-width:220px">
+        <div style="font-weight:700;font-size:1rem">Jack Mak<span style="display:inline-block;margin-left:.5rem;font-weight:500;font-size:.8rem;color:var(--teal);background:rgba(30,110,140,.1);padding:.15rem .55rem;border-radius:999px">地球儀店主理人</span></div>
+        <p style="margin:.5rem 0 0;font-size:.9rem;color:var(--muted);line-height:1.65">我係地球儀店嘅 Jack Mak，志成文具主理人。1984 年喺旺角界限街開店，由文具賣到地球儀——最鍾意同你一齊，由一個地球儀開始探索呢個世界。</p>
+      </div>
+    </div>
 
     <div style="max-width:720px;margin:3rem auto 0;padding:2rem;background:var(--navy);color:#fff;border-radius:20px">
       <h3 style="font-size:1.2rem;margin-bottom:.7rem">想要報價？</h3>
