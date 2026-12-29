@@ -5,8 +5,8 @@
 
 export const SITE = {
   name: 'GlobeHK',
-  nameZh: '地球儀專門店',
-  tagline: '香港地球儀專門店',
+  nameZh: '地球儀店',
+  tagline: '香港地球儀店',
   legalName: '志成文具 CS Stationery',
   established: 1984,
   domain: 'www.globes.hk',

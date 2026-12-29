@@ -8,7 +8,7 @@ const posts = (await getCollection('blog'))
   .filter((p) => !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Base title={`選購指南與部落格 | ${SITE.nameZh}`} description="地球儀選購指南：小學常識科尺寸建議、繁中與中英對照比較、AR 評測、保養維修、擺設靈感。香港地球儀專門店。" >
+<Base title={`選購指南與部落格 | ${SITE.nameZh}`} description="地球儀選購指南：小學常識科尺寸建議、繁中與中英對照比較、AR 評測、保養維修、擺設靈感。香港地球儀店。" >
   <div class="container" style="padding-top:7rem">
     <div class="crumbs"><a href="/">首頁</a><span>›</span>選購指南</div>
 

@@ -1,5 +1,5 @@
 # globe.hk — robots.txt
-# 地球儀專門店
+# 地球儀店
 
 User-agent: *
 Allow: /

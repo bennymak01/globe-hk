@@ -16,7 +16,7 @@ const wa = waLink(`你好，我想查詢「${product.name}」。`);
 const pageTitle = `${product.name} | ${SITE.nameZh}`;
 const desc = product.description
   ? product.description.slice(0, 150)
-  : `${product.name} — 香港地球儀專門店。${SERIES[product.series].label}，${product.size || ''} ${langLabel(product.language)}。旺角門市現貨，歡迎查詢。`;
+  : `${product.name} — 香港地球儀店。${SERIES[product.series].label}，${product.size || ''} ${langLabel(product.language)}。旺角門市現貨，歡迎查詢。`;
 ---
 <Base title={pageTitle} description={desc}>
   <div class="container">
