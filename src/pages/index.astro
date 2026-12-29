@@ -8,6 +8,21 @@ const featured = sortProducts(all).slice(0, 8);
 const wa = waLink('你好，我想查詢地球儀。');
 ---
 <Base title="GlobeHK 地球儀專門店 | 香港學習地球儀・AR智能地球儀・燈光擺設">
+  <section class="video-band" aria-label="地球儀影片">
+    <div class="container">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/NLeTEjx3njg?autoplay=1&mute=1&loop=1&playlist=NLeTEjx3njg&playsinline=1&modestbranding=1&rel=0"
+          title="EARTH ZOOM 地球影片"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="video-cap">🌍 跟住鏡頭由太空zoom落嚟 — 旺角實店睇貨，全港送貨</p>
+    </div>
+  </section>
+
   <header class="hero">
     <div class="hero-grid">
       <div>
@@ -70,6 +85,17 @@ const wa = waLink('你好，我想查詢地球儀。');
     </div>
   </section>
 
+  <section class="kids-band" aria-label="由小朋友第一個地球儀開始">
+    <div class="container kids-inner">
+      <div class="kids-copy reveal">
+        <span class="kids-eyebrow">Start Young</span>
+        <h2>由小朋友第一個地球儀開始</h2>
+        <p>學習教育・AR 智能・燈光擺設 — 四十年嚴選，實店睇貨，全港送貨。</p>
+        <a href="/products/" class="btn btn-primary">瀏覽全部地球儀</a>
+      </div>
+    </div>
+  </section>
+
   <section class="why" id="why">
     <div class="container">
       <div class="sec-head reveal">
@@ -122,3 +148,75 @@ const wa = waLink('你好，我想查詢地球儀。');
     </div>
   </section>
 </Base>
+
+<style>
+  /* ── YouTube 影片橫額（導航列之後、Hero 之前） ── */
+  .video-band { padding: 1.5rem 0 0; }
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 66vh;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #06121e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px rgba(6, 18, 30, 0.3);
+  }
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-cap {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.85rem;
+  }
+
+  /* ── Parallax 橫額（精選地球儀 ↔ 為何選擇 GlobeHK 之間） ── */
+  .kids-band {
+    position: relative;
+    padding: 3.4rem 0;
+    background-image:
+      linear-gradient(90deg, rgba(8, 22, 36, 0.8) 0%, rgba(8, 22, 36, 0.5) 48%, rgba(8, 22, 36, 0.12) 100%),
+      url('/images/kids-globe-banner.jpg');
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  .kids-inner {
+    display: flex;
+    align-items: center;
+    min-height: var(--kids-h, 400px);
+  }
+  .kids-copy { max-width: 34rem; }
+  .kids-eyebrow {
+    display: block;
+    color: var(--amber);
+    letter-spacing: 0.2em;
+    font-size: 0.78rem;
+    margin-bottom: 0.7rem;
+  }
+  .kids-copy h2 {
+    color: #fff;
+    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+    margin-bottom: 0.6rem;
+  }
+  .kids-copy p { color: #dde8f0; margin-bottom: 1.4rem; }
+
+  @media (max-width: 760px) {
+    .kids-band { background-attachment: scroll; background-position: center; padding: 2.6rem 0; }
+    .kids-inner { min-height: 260px; }
+    .video-band { padding-top: 1rem; }
+    .video-frame { border-radius: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kids-band { background-attachment: scroll; }
+  }
+</style>
