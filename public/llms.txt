@@ -21,6 +21,7 @@ Prices in HKD. Product pages: /products/<slug>. Catalogue synced from csstatione
 
 - /blog/ — 選購指南: size guide (8吋 vs 12吋), 中英文 vs 純中文 labels, AR 值唔值, gift picks
 - /blog/primary-school-globe-guide/ — 小學常識科地球儀怎麼選？尺寸、語言同功能一次講清楚
+- /blog/learning-globe-faq/ — 學習地球儀常見問題 20 條：幾歲開始、點樣揀、AR 點用（FAQPage schema）
 - /about/ — 志成文具 1984 story, Mong Kok shop info, 主理人 Jack Mak
 - /contact/ — WhatsApp order (9736 4155), shop address, delivery (全港送貨)
 - /products/ — full catalogue with series filters
