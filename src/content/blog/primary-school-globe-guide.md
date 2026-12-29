@@ -5,6 +5,7 @@ date: 2026-10-24
 category: "選購指南"
 tags: ["小學常識", "地球儀", "教學"]
 icon: "🎓"
+cardImage: "/images/primary-school-globe-banner.jpg"
 ---
 
 ![小學常識科地球儀選購指南橫幅：女學生喺課室查看地球儀](/images/primary-school-globe-banner.jpg)
@@ -96,8 +97,43 @@ icon: "🎓"
 
 咁我哋可以直接俾到最適合你嘅款式，唔使你自己逐個對規格。
 
+## 常見問題
+
+### 小學用幾吋地球儀最啱？
+
+**課室同家居建議 10–12 吋（約 25–30cm），書枱細位就 8 吋。**
+
+### 中文版定中英對照版？
+
+**考試用繁體中文夠用，屋企長用建議中英對照，兩套地名都學到。**
+
 ---
 
 **📍 旺角實店**：九龍界限街 12 號 C 地下
 **💬 WhatsApp**：+852 9736 4155
 **🔗** [睇全部地球儀 →](/products/)
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "小學用幾吋地球儀最啱？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "課室同家居建議 10–12 吋（約 25–30cm），書枱細位就 8 吋。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "中文版定中英對照版？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "考試用繁體中文夠用，屋企長用建議中英對照，兩套地名都學到。"
+   }
+  }
+ ]
+}
+</script>

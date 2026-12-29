@@ -33,6 +33,7 @@ const blog = defineCollection({
     tags: z.array(z.string()).optional().default([]),
     draft: z.boolean().optional().default(false),
     icon: z.string().optional().default('🌍'),
+    cardImage: z.string().optional().default(''),
   }),
 });
 

@@ -42,6 +42,14 @@ const wa = waLink('你好，我想查詢地球儀。');
         <button class="cart-btn" id="cart-btn" aria-label="查詢清單">
           🛒<span class="cart-count" id="cart-count">0</span>
         </button>
+        <button class="burger" id="burger" aria-label="選單" aria-expanded="false" aria-controls="mobile-menu">☰</button>
+      </div>
+
+      <!-- Mobile menu (≤900px) -->
+      <div class="mobile-menu" id="mobile-menu">
+        {NAV.map((n) => (
+          <a class={`navlink ${path === n.href ? 'active' : ''}`} href={n.href}>{n.label}</a>
+        ))}
       </div>
     </nav>
 
@@ -76,6 +84,7 @@ const wa = waLink('你好，我想查詢地球儀。');
           <p>
             <a href="/about/">關於志成</a><br/>
             <a href="/blog/">選購指南</a><br/>
+            <a href="/blog/learning-globe-faq/">常見問題 20 條</a><br/>
             <a href="/contact/">聯絡我們</a><br/>
             <a href={SITE.parentSite} target="_blank" rel="noopener">全部文具 →</a>
           </p>
@@ -157,6 +166,27 @@ const wa = waLink('你好，我想查詢地球儀。');
       // nav shrink
       const nav = document.getElementById('nav');
       addEventListener('scroll', () => nav?.classList.toggle('scrolled', scrollY > 40));
+
+      // mobile burger menu
+      const burger = document.getElementById('burger');
+      const menu = document.getElementById('mobile-menu');
+      const closeMenu = () => {
+        menu?.classList.remove('open');
+        burger?.setAttribute('aria-expanded', 'false');
+      };
+      burger?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = menu?.classList.toggle('open');
+        burger.setAttribute('aria-expanded', String(!!open));
+      });
+      menu?.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) closeMenu();
+      });
+      document.addEventListener('click', (e) => {
+        const t = e.target as Node;
+        if (menu && !menu.contains(t) && t !== burger) closeMenu();
+      });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
       // reveal on scroll
       const io = new IntersectionObserver(

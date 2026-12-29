@@ -24,7 +24,9 @@ const posts = (await getCollection('blog'))
     <div class="post-grid">
       {posts.map((p) => (
         <a class="post-card" href={`/blog/${p.id.replace(/\.md$/, '')}/`}>
-          <div class="pc-img">{p.data.icon || '🌍'}</div>
+          <div class="pc-img">{p.data.cardImage
+            ? <img src={p.data.cardImage} alt={p.data.title} loading="lazy" width="600" height="340"/>
+            : (p.data.icon || '🌍')}</div>
           <div class="pc-body">
             <div class="pc-date">
               {p.data.date.toLocaleDateString('zh-HK', { year: 'numeric', month: 'long', day: 'numeric' })}

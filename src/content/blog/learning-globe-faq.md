@@ -5,6 +5,7 @@ date: 2026-12-29
 category: "常見問題"
 tags: ["學習地球儀", "常見問題", "選購指南", "地球儀"]
 icon: "❓"
+cardImage: "/images/learning-globe-faq-banner.jpg"
 ---
 
 ![學習地球儀常見問題 20 條橫幅：女學生用手機掃描地球儀](/images/learning-globe-faq-banner.jpg)
