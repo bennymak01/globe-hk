@@ -29,7 +29,7 @@ export const CONTACT = {
   country: '香港',
   postcode: '',
   mapsUrl: 'https://maps.google.com/?q=九龍界限街12號',
-  hours: '星期一至六 10:00–19:30 · 星期日及公眾假期 休息',
+  hours: '星期一至六 09:00–20:00 · 星期日及公眾假期 10:00–19:00',
   email: '',
 } as const;
 
